@@ -1,0 +1,13 @@
+import axios from "axios";
+import { env } from "../config/env";
+
+export const http = axios.create({
+  baseURL: env.apiUrl,
+  fetchOptions: {
+    mode: "cors",
+  },
+  headers: {
+    "Content-Type": "application/json",
+  },
+  timeout: 10000,
+});
